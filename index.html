@@ -1,0 +1,1011 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>天津两日游攻略｜津湾广场版</title>
+  <style>
+    :root {
+      --bg: #f6f8f7;
+      --ink: #162126;
+      --muted: #617078;
+      --line: #d9e2e2;
+      --card: #ffffff;
+      --blue: #176b87;
+      --blue-deep: #0f4357;
+      --gold: #f0b949;
+      --coral: #df6b4f;
+      --green: #3a8068;
+      --shadow: 0 12px 30px rgba(18, 38, 46, 0.12);
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.55;
+      letter-spacing: 0;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .app-shell {
+      width: min(100%, 760px);
+      min-height: 100vh;
+      margin: 0 auto;
+      padding-bottom: calc(86px + env(safe-area-inset-bottom));
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(246, 248, 247, 0.95) 360px),
+        var(--bg);
+    }
+
+    .hero {
+      position: relative;
+      min-height: 360px;
+      overflow: hidden;
+      color: #fff;
+      background: #173748;
+    }
+
+    .hero img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(8, 18, 24, 0.18), rgba(8, 18, 24, 0.8)),
+        linear-gradient(90deg, rgba(7, 26, 34, 0.72), rgba(7, 26, 34, 0.18));
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      min-height: 360px;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 18px;
+      padding: 26px 18px 24px;
+    }
+
+    .eyebrow {
+      width: fit-content;
+      padding: 5px 9px;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      border-radius: 999px;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 12px;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+
+    h1 {
+      max-width: 12em;
+      font-size: clamp(34px, 11vw, 54px);
+      line-height: 1.02;
+      font-weight: 850;
+      letter-spacing: 0;
+    }
+
+    .hero-subtitle {
+      max-width: 30em;
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 15px;
+    }
+
+    .hero-facts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .fact {
+      min-height: 66px;
+      padding: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      border-radius: var(--radius);
+      background: rgba(9, 28, 36, 0.42);
+      backdrop-filter: blur(10px);
+    }
+
+    .fact small,
+    .kicker {
+      display: block;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 11px;
+    }
+
+    .fact strong {
+      display: block;
+      margin-top: 3px;
+      font-size: 14px;
+    }
+
+    .content {
+      padding: 18px;
+    }
+
+    .view {
+      display: none;
+      animation: fadeIn 180ms ease-out;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 6px 0 12px;
+    }
+
+    .section-head h2 {
+      font-size: 22px;
+      line-height: 1.15;
+    }
+
+    .section-head p {
+      max-width: 15em;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: right;
+    }
+
+    .stack {
+      display: grid;
+      gap: 12px;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--card);
+      box-shadow: 0 4px 18px rgba(20, 42, 48, 0.06);
+    }
+
+    .card-pad {
+      padding: 14px;
+    }
+
+    .notice {
+      border-left: 4px solid var(--gold);
+      background: #fff9ea;
+    }
+
+    .notice.danger {
+      border-left-color: var(--coral);
+      background: #fff1ed;
+    }
+
+    .notice.good {
+      border-left-color: var(--green);
+      background: #edf8f2;
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .focus-card {
+      min-height: 96px;
+      padding: 13px;
+    }
+
+    .focus-card b {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 15px;
+    }
+
+    .focus-card span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .route-panel {
+      display: grid;
+      gap: 10px;
+    }
+
+    .route-row {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 10px;
+      align-items: start;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+    }
+
+    .route-day {
+      display: grid;
+      place-items: center;
+      min-height: 42px;
+      border-radius: 7px;
+      color: #fff;
+      background: var(--blue);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .route-day.day2 {
+      background: var(--green);
+    }
+
+    .route-text {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .route-text strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--ink);
+      font-size: 15px;
+    }
+
+    .checklist {
+      display: grid;
+      gap: 8px;
+    }
+
+    .check-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 11px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+    }
+
+    .check-item input {
+      width: 19px;
+      height: 19px;
+      margin-top: 2px;
+      accent-color: var(--blue);
+    }
+
+    .check-item span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .timeline {
+      position: relative;
+      display: grid;
+      gap: 12px;
+    }
+
+    .event {
+      display: grid;
+      grid-template-columns: 78px 1fr;
+      gap: 12px;
+      align-items: start;
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      box-shadow: 0 4px 18px rgba(20, 42, 48, 0.06);
+    }
+
+    .time {
+      display: grid;
+      place-items: center;
+      min-height: 48px;
+      border-radius: 7px;
+      color: var(--blue-deep);
+      background: #e8f3f5;
+      font-size: 13px;
+      font-weight: 850;
+      text-align: center;
+    }
+
+    .event:nth-child(3n) .time {
+      color: #7a4b00;
+      background: #fff0c9;
+    }
+
+    .event:nth-child(4n) .time {
+      color: #7d321f;
+      background: #ffe3dc;
+    }
+
+    .event h3 {
+      margin-bottom: 5px;
+      font-size: 16px;
+      line-height: 1.3;
+    }
+
+    .event p,
+    .food-card p,
+    .budget-card p,
+    .plain-list li {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #edf3f3;
+      color: var(--blue-deep);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .tag.gold {
+      background: #fff1c9;
+      color: #7a4b00;
+    }
+
+    .tag.red {
+      background: #ffe2dc;
+      color: #7d321f;
+    }
+
+    .tag.green {
+      background: #e7f5ed;
+      color: #23604e;
+    }
+
+    .food-grid,
+    .budget-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .food-card,
+    .budget-card {
+      padding: 13px;
+    }
+
+    .food-card header,
+    .budget-card header {
+      display: flex;
+      gap: 10px;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 7px;
+    }
+
+    .food-card h3,
+    .budget-card h3 {
+      font-size: 16px;
+    }
+
+    .price {
+      color: var(--blue);
+      font-size: 15px;
+      font-weight: 850;
+      white-space: nowrap;
+    }
+
+    .plain-list {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .plain-list strong {
+      color: var(--ink);
+    }
+
+    .split {
+      display: grid;
+      gap: 12px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 20;
+      padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+      border-top: 1px solid rgba(15, 67, 87, 0.14);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav-inner {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 5px;
+      width: min(100%, 760px);
+      margin: 0 auto;
+    }
+
+    .nav-item {
+      min-width: 0;
+      min-height: 52px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    .nav-item span {
+      display: block;
+      margin-bottom: 2px;
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    .nav-item.active {
+      background: #e8f3f5;
+      color: var(--blue-deep);
+    }
+
+    .nav-item:focus-visible {
+      outline: 3px solid rgba(240, 185, 73, 0.7);
+      outline-offset: 2px;
+    }
+
+    @media (min-width: 660px) {
+      .content {
+        padding: 22px;
+      }
+
+      .mini-grid,
+      .food-grid,
+      .budget-grid,
+      .split {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .hero-content {
+        padding: 36px 24px 28px;
+      }
+
+      .hero-facts {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell" id="tianjin-trip-app">
+    <header class="hero">
+      <img src="assets/haihe-night-hero.png" alt="海河夜景、天津之眼与桥梁灯光的旅行封面图">
+      <div class="hero-content">
+        <div class="eyebrow">2026.07.04 - 07.05｜两人周末行程</div>
+        <div>
+          <h1>天津两日游攻略</h1>
+          <p class="hero-subtitle">津湾广场住宿｜电动车骑行｜海河夜游｜天津之眼｜西北角早点</p>
+        </div>
+        <div class="hero-facts" aria-label="出行基本信息">
+          <div class="fact">
+            <small>到达</small>
+            <strong>周六 10:00 天津站</strong>
+          </div>
+          <div class="fact">
+            <small>住宿核心</small>
+            <strong>津湾广场 / 解放桥</strong>
+          </div>
+          <div class="fact">
+            <small>返程</small>
+            <strong>周日晚，建议 20:00 后</strong>
+          </div>
+          <div class="fact">
+            <small>交通</small>
+            <strong>地铁口取电动车</strong>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="view active" data-view="home" aria-label="首页">
+        <div class="stack">
+          <section class="route-panel" aria-label="两日路线">
+            <div class="route-row">
+              <div class="route-day">Day 1</div>
+              <p class="route-text">
+                <strong>天津站 → 津湾广场 → 五大道 → 瓷房子 → 意风区 → 海河游船 → 天津之眼</strong>
+                白天拍建筑，晚上吃完饭直接赶津湾码头，夜景是重头戏。
+              </p>
+            </div>
+            <div class="route-row">
+              <div class="route-day day2">Day 2</div>
+              <p class="route-text">
+                <strong>西北角 → 古文化街 → 狮子林桥 → 天津之眼白天补拍 → 午餐 → 返程</strong>
+                上午走完老城户外点，下午按雷雨和火车时间收尾。
+              </p>
+            </div>
+          </section>
+
+          <section>
+            <div class="section-head">
+              <h2>出发前清单</h2>
+              <p>勾选会保存在本机。</p>
+            </div>
+            <div class="checklist" aria-label="出发前要做的事情">
+              <label class="check-item">
+                <input type="checkbox" data-check="hotel">
+                <strong>订津湾广场附近酒店<span>确认可寄存行李、可免费取消更稳。</span></strong>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" data-check="ebike">
+                <strong>联系租电动车<span>问清地铁哪个出口取车、价格、押金、头盔、还车时间。</span></strong>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" data-check="cruise">
+                <strong>订海河游船<span>津湾码头 19:30 优先，没有就选 20:00。</span></strong>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" data-check="eye">
+                <strong>决定天津之眼坐不坐<span>想坐就订周六 21:00 左右夜场；只拍照不用买票。</span></strong>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" data-check="weather">
+                <strong>查天气和装备<span>周六防晒防暑，周日带伞或雨衣。</span></strong>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" data-check="train">
+                <strong>确认返程火车<span>尽量买周日 20:00 以后，下午更从容。</span></strong>
+              </label>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" data-view="day1" aria-labelledby="day1-title">
+        <div class="section-head">
+          <h2 id="day1-title">Day 1 周六</h2>
+          <p>白天建筑，晚上夜景。</p>
+        </div>
+
+        <div class="timeline">
+          <article class="event" data-test="day1-arrival">
+            <div class="time">10:00</div>
+            <div>
+              <h3>周六10:00 天津站到达</h3>
+              <p>先去津湾广场附近酒店寄存行李，不要在站内逛太久。</p>
+              <div class="tags"><span class="tag">近站</span><span class="tag green">先减负</span></div>
+            </div>
+          </article>
+
+          <article class="event">
+            <div class="time">10:20<br>10:40</div>
+            <div>
+              <h3>酒店寄存行李</h3>
+              <p>入住通常 14:00 或 15:00 后，先寄存，再回津湾广场地铁站出口取车。</p>
+            </div>
+          </article>
+
+          <article class="event">
+            <div class="time">10:40<br>11:00</div>
+            <div>
+              <h3>津湾广场地铁站出口取电动车</h3>
+              <p>试刹车、车灯、电量，拍车身划痕，押金和还车点问清楚。</p>
+              <div class="tags"><span class="tag red">头盔</span><span class="tag">拍照留底</span></div>
+            </div>
+          </article>
+
+          <article class="event">
+            <div class="time">11:00<br>11:40</div>
+            <div>
+              <h3>津湾广场、解放桥、世纪钟</h3>
+              <p>第一组天津站旁照片。白天简单拍，晚上路过还能补夜景。</p>
+            </div>
+          </article>
+
+          <article class="event" data-test="restaurant-guiyuan">
+            <div class="time">11:50<br>13:10</div>
+            <div>
+              <h3>午餐：桂园餐厅（五大道店）</h3>
+              <p>第一顿吃正式津菜。推荐黑蒜子牛肉粒、八珍豆腐，老爆三或锅塌里脊二选一。</p>
+              <div class="tags"><span class="tag gold">津菜</span><span class="tag">别点太多</span></div>
+            </div>
+          </article>
+
+          <article class="event">
+            <div class="time">13:20<br>15:00</div>
+            <div>
+              <h3>五大道、民园广场</h3>
+              <p>重点看民园广场、重庆道、大理道、睦南道。核心区停车步行，中途找店休息。</p>
+              <div class="tags"><span class="tag red">37℃ 防晒</span><span class="tag">拍建筑</span></div>
+            </div>
+          </article>
+
+          <article class="event">
+            <div class="time">15:10<br>15:50</div>
+            <div>
+              <h3>瓷房子外观打卡</h3>
+              <p>两日游时间紧，建议拍外观即可。想进去需额外预留约 40 分钟。</p>
+            </div>
+          </article>
+
+          <article class="event">
+            <div class="time">16:10<br>17:20</div>
+            <div>
+              <h3>意式风情区、北安桥</h3>
+              <p>傍晚光线适合拍街景和欧式建筑，别逗留太久，晚上的重点是游船。</p>
+            </div>
+          </article>
+
+          <article class="event" data-test="restaurant-kunde">
+            <div class="time">17:30<br>18:40</div>
+            <div>
+              <h3>晚餐：桥头堡·坤德餐厅 / 登瀛楼</h3>
+              <p>选离津湾码头不远的餐厅。坤德适合家常津菜，登瀛楼是老字号备选。</p>
+              <div class="tags"><span class="tag gold">赶船优先</span><span class="tag">别排太久</span></div>
+            </div>
+          </article>
+
+          <article class="event">
+            <div class="time">19:10</div>
+            <div>
+              <h3>到津湾码头</h3>
+              <p>提前 20 分钟到，周六晚实名购票、刷身份证登船可能排队。</p>
+            </div>
+          </article>
+
+          <article class="event" data-test="haihe-cruise">
+            <div class="time">19:30<br>20:20</div>
+            <div>
+              <h3>19:30-20:20 海河游船夜景</h3>
+              <p>优先津湾码头 19:30，备选 20:00。重点拍天津之眼、解放桥和两岸灯光倒影。</p>
+              <div class="tags"><span class="tag gold">本日重点</span><span class="tag">约 50 分钟</span></div>
+            </div>
+          </article>
+
+          <article class="event" data-test="tianjin-eye">
+            <div class="time">20:40<br>21:40</div>
+            <div>
+              <h3>20:40-21:40 天津之眼</h3>
+              <p>可坐摩天轮，也可去金钢桥、大悲院码头或永乐桥附近拍全景。体力不足就打车。</p>
+              <div class="tags"><span class="tag">坐或拍</span><span class="tag red">夜间注意路况</span></div>
+            </div>
+          </article>
+
+          <article class="event">
+            <div class="time">22:00</div>
+            <div>
+              <h3>夜宵或回酒店</h3>
+              <p>顺路可选津门小红坊海胆水饺、南楼煎饼；太累就回津湾附近轻食。</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" data-view="day2" aria-labelledby="day2-title">
+        <div class="section-head">
+          <h2 id="day2-title">Day 2 周日</h2>
+          <p>上午户外，下午留弹性。</p>
+        </div>
+
+        <div class="timeline">
+          <article class="event" data-test="xibeijiao-breakfast">
+            <div class="time">07:30<br>09:00</div>
+            <div>
+              <h3>07:30-09:00 西北角吃早点</h3>
+              <p>周末人多，别死排一家。两人采用少量多样：卷圈、锅巴菜、老豆腐、煎饼果子、糖皮儿。</p>
+              <div class="tags"><span class="tag gold">早去</span><span class="tag">分着吃</span></div>
+            </div>
+          </article>
+
+          <article class="event">
+            <div class="time">09:15<br>10:30</div>
+            <div>
+              <h3>古文化街</h3>
+              <p>看天后宫、泥人张、杨柳青年画、熟梨糕、麻花等。商业化较强，逛 1 小时即可。</p>
+            </div>
+          </article>
+
+          <article class="event" data-test="shizilin-bridge">
+            <div class="time">10:40<br>11:30</div>
+            <div>
+              <h3>10:40-11:30 狮子林桥</h3>
+              <p>顺路看“伯伯跳水”情况。没有跳水也可以拍狮子林桥、海河和天津之眼远景。</p>
+              <div class="tags"><span class="tag red">不固定演出</span><span class="tag">别围堵桥面</span></div>
+            </div>
+          </article>
+
+          <article class="event">
+            <div class="time">11:40<br>12:20</div>
+            <div>
+              <h3>大悲院码头 / 天津之眼白天补拍</h3>
+              <p>如果周六晚没拍好，上午补拍。白天没有夜景震撼，但人相对少一些。</p>
+            </div>
+          </article>
+
+          <article class="event">
+            <div class="time">12:30<br>13:50</div>
+            <div>
+              <h3>午餐：恩宏德餐馆 / 马记烧麦馆</h3>
+              <p>继续吃津菜选恩宏德；早餐吃多了，午餐轻一点可选马记烧麦馆。</p>
+              <div class="tags"><span class="tag gold">看饱腹感</span><span class="tag">别误返程</span></div>
+            </div>
+          </article>
+
+          <article class="event" data-test="storm-plan">
+            <div class="time">14:10<br>16:00</div>
+            <div>
+              <h3>周日雷雨备选下午</h3>
+              <p>不下雨可去静园、西开教堂外观、滨江道/和平路。下雨改恒隆广场、大悦城、咖啡店或提前回津湾广场。</p>
+              <div class="tags"><span class="tag red">雷雨就不长骑</span><span class="tag green">近站收尾</span></div>
+            </div>
+          </article>
+
+          <article class="event">
+            <div class="time">16:00<br>以后</div>
+            <div>
+              <h3>按火车时间还车、取行李、吃晚饭</h3>
+              <p>18:00-19:00 火车：15:30-16:00 还车。20:00 后火车：17:00-18:00 还车，再吃晚饭进站。</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" data-view="food" aria-labelledby="food-title">
+        <div class="section-head">
+          <h2 id="food-title">美食</h2>
+          <p>按行程顺路选。</p>
+        </div>
+
+        <div class="food-grid">
+          <article class="card food-card" data-test="restaurant-guiyuan">
+            <header><h3>桂园餐厅（五大道店）</h3><span class="tag gold">周六午餐</span></header>
+            <p>黑蒜子牛肉粒、八珍豆腐、老爆三、锅塌里脊。第一次到天津优先吃。</p>
+          </article>
+          <article class="card food-card" data-test="restaurant-kunde">
+            <header><h3>桥头堡·坤德餐厅</h3><span class="tag gold">晚餐/返程</span></header>
+            <p>八珍豆腐、锅塌里脊、老爆三。家常津菜口味，适合赶船前后。</p>
+          </article>
+          <article class="card food-card">
+            <header><h3>登瀛楼</h3><span class="tag">周六晚餐备选</span></header>
+            <p>罾蹦鲤鱼、锅塌里脊、老爆三。老字号，注意菜量偏大。</p>
+          </article>
+          <article class="card food-card">
+            <header><h3>津门小红坊海鲜·夜宵</h3><span class="tag">周六夜宵</span></header>
+            <p>海胆水饺、三鲜水饺、海肠捞饭、烧烤。天津之眼或狮子林桥后顺路。</p>
+          </article>
+          <article class="card food-card">
+            <header><h3>西北角早点</h3><span class="tag green">周日早餐</span></header>
+            <p>卷圈、锅巴菜、老豆腐、煎饼果子、糖皮儿。早去，少量多样。</p>
+          </article>
+          <article class="card food-card">
+            <header><h3>恩宏德餐馆</h3><span class="tag">周日午餐</span></header>
+            <p>八珍豆腐、怪味牛柳、椒盐板筋。继续吃天津家常菜。</p>
+          </article>
+          <article class="card food-card">
+            <header><h3>马记烧麦馆</h3><span class="tag">午餐备选</span></header>
+            <p>烧麦、羊汤、牛肉烧饼、清真小炒。早餐吃多后更轻松。</p>
+          </article>
+          <article class="card food-card">
+            <header><h3>津门张记包子铺</h3><span class="tag">返程前</span></header>
+            <p>三鲜包、素馅包、粥、小凉菜。时间紧时优先不误车。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" data-view="transport" aria-label="交通与租车">
+        <div class="stack">
+          <section class="split">
+            <div class="card card-pad">
+              <h3>取车必须确认</h3>
+              <ul class="plain-list">
+                <li>两天价格是总价还是每天价格。</li>
+                <li>押金金额、退还方式、退还时间。</li>
+                <li>是否提供头盔，最好一人一个。</li>
+                <li>电量、换电、最晚还车时间。</li>
+                <li>刹车、车灯、转向、喇叭是否正常。</li>
+              </ul>
+            </div>
+
+            <div class="card card-pad">
+              <h3>骑行提醒</h3>
+              <ul class="plain-list">
+                <li>周六中午很热，中途进店休息。</li>
+                <li>五大道、古文化街核心区人多，停好车步行。</li>
+                <li>晚上海河边人多车多，去天津之眼可打车。</li>
+                <li>雨天不长距离骑行，改地铁或打车。</li>
+              </ul>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" data-view="budget" aria-labelledby="budget-title">
+        <div class="section-head">
+          <h2 id="budget-title">预算与提醒</h2>
+          <p>金额以现场和官方页为准。</p>
+        </div>
+
+        <div class="stack">
+          <section>
+            <h3 data-test="budget-total">总预算估算（两人）</h3>
+            <div class="budget-grid" style="margin-top: 10px;">
+              <article class="card budget-card">
+                <header><h3>酒店</h3><span class="price">300-700 元/晚</span></header>
+                <p>周六价格浮动大，以实际预订为准。</p>
+              </article>
+              <article class="card budget-card">
+                <header><h3>电动车</h3><span class="price">约 200 元</span></header>
+                <p>按两辆车、每辆两天约 100 元估算。</p>
+              </article>
+              <article class="card budget-card">
+                <header><h3>海河游船</h3><span class="price">约 276 元</span></header>
+                <p>两人夜景票估算，实际以购票页为准。</p>
+              </article>
+              <article class="card budget-card">
+                <header><h3>天津之眼</h3><span class="price">0 或 276 元</span></header>
+                <p>只拍照为 0；若坐夜场，按两人夜间票估算。</p>
+              </article>
+              <article class="card budget-card">
+                <header><h3>正餐</h3><span class="price">300-500 元</span></header>
+                <p>两顿津菜加一顿午餐，按点菜量浮动。</p>
+              </article>
+              <article class="card budget-card">
+                <header><h3>临时交通</h3><span class="price">50-150 元</span></header>
+                <p>雷雨、夜间、体力不足时打车或地铁。</p>
+              </article>
+            </div>
+          </section>
+
+          <section class="card card-pad notice danger">
+            <h3>高温 / 雷雨方案</h3>
+            <p>周六中午暴晒时减少骑行，五大道和意风区中途进店休息。周日雷雨就取消长距离骑行，改恒隆广场、大悦城、咖啡店或提前回津湾广场取行李。</p>
+          </section>
+
+          <section class="card card-pad">
+            <h3>信息核对备注</h3>
+            <ul class="plain-list">
+              <li data-test="jumping-note"><strong>狮子林桥跳水：</strong>跳水不是固定演出，不保证可见，只作为顺路打卡。</li>
+              <li><strong>海河游船：</strong>航班、码头和票价以“海河游船”官方购票页为准。</li>
+              <li><strong>天津之眼：</strong>票价和夜场时间以官方购票页为准。</li>
+              <li><strong>电动车：</strong>价格、押金、头盔、换电、还车点和还车时间以现场报价为准。</li>
+            </ul>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="页面导航">
+      <div class="nav-inner">
+        <button class="nav-item active" type="button" data-target="home" aria-current="page"><span>首</span>首页</button>
+        <button class="nav-item" type="button" data-target="day1"><span>六</span>Day1</button>
+        <button class="nav-item" type="button" data-target="day2"><span>日</span>Day2</button>
+        <button class="nav-item" type="button" data-target="food"><span>食</span>美食</button>
+        <button class="nav-item" type="button" data-target="transport"><span>行</span>交通</button>
+        <button class="nav-item" type="button" data-target="budget"><span>算</span>预算</button>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    const views = Array.from(document.querySelectorAll(".view"));
+    const navItems = Array.from(document.querySelectorAll(".nav-item"));
+    const validViews = new Set(views.map((view) => view.dataset.view));
+
+    function showView(target) {
+      const next = validViews.has(target) ? target : "home";
+
+      views.forEach((view) => {
+        view.classList.toggle("active", view.dataset.view === next);
+      });
+
+      navItems.forEach((item) => {
+        const isActive = item.dataset.target === next;
+        item.classList.toggle("active", isActive);
+        if (isActive) {
+          item.setAttribute("aria-current", "page");
+        } else {
+          item.removeAttribute("aria-current");
+        }
+      });
+
+      if (window.location.hash !== `#${next}`) {
+        history.replaceState(null, "", `#${next}`);
+      }
+
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    navItems.forEach((item) => {
+      item.addEventListener("click", () => showView(item.dataset.target));
+    });
+
+    window.addEventListener("hashchange", () => {
+      showView(window.location.hash.replace("#", ""));
+    });
+
+    showView(window.location.hash.replace("#", "") || "home");
+
+    const checklistKey = "tianjin-trip-checklist-v1";
+    const checks = Array.from(document.querySelectorAll("[data-check]"));
+
+    function readChecklistState() {
+      try {
+        return JSON.parse(localStorage.getItem(checklistKey) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function writeChecklistState(state) {
+      try {
+        localStorage.setItem(checklistKey, JSON.stringify(state));
+      } catch {
+        return false;
+      }
+      return true;
+    }
+
+    const savedChecks = readChecklistState();
+    checks.forEach((checkbox) => {
+      checkbox.checked = Boolean(savedChecks[checkbox.dataset.check]);
+      checkbox.addEventListener("change", () => {
+        const current = readChecklistState();
+        current[checkbox.dataset.check] = checkbox.checked;
+        writeChecklistState(current);
+      });
+    });
+  </script>
+</body>
+</html>
